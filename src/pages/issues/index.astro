@@ -1,0 +1,64 @@
+---
+import ConversionBox from '../../components/ConversionBox.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig, troubleshootingManuals } from '../../lib/atlas-store.ts';
+import { countHanzi, estimateReadMinutes } from '../../lib/format-utils.ts';
+import { championProvider } from '../../lib/ranking-engine.ts';
+
+const title = `2027 机场使用常见故障排查手册（${troubleshootingManuals.length} 篇排错实战）— ${siteConfig.site_name}`;
+const description =
+  '2027 机场与客户端排障手册汇总：覆盖订阅更新超时、节点不显示、晚高峰降速 DNS 修复、终端 CLI 接管、流量异常消耗与 AI 验证治理。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/issues/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '排障手册' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <span class="rounded-full border border-[#F0B45B]/40 bg-[#262015] px-3 py-0.5 font-mono text-xs font-bold text-[#FCD34D] whitespace-nowrap">
+      {troubleshootingManuals.length} 篇高频排障手册 · 分步定位恢复
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 机场与客户端常见故障排查手册
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      针对订阅导入失败、协议缺失、晚高峰降速、命令行超时与流量偷跑等实际问题提供系统化定位解决路径。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {troubleshootingManuals.map((doc) => {
+      const hanzi = countHanzi(doc);
+      const mins = estimateReadMinutes(hanzi);
+      return (
+        <a
+          href={`/issues/${doc.slug}/`}
+          class="flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-3 transition-colors hover:border-[#F0B45B]"
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="rounded-full bg-[#262015] px-2.5 py-0.5 font-semibold text-[#FCD34D] whitespace-nowrap">
+                {doc.category}
+              </span>
+              <span class="font-mono text-[#7E93B0] whitespace-nowrap">
+                {hanzi} 字 · 约 {mins} 分钟
+              </span>
+            </div>
+            <h2 class="text-base font-bold text-[#EAF1F8]">{doc.title}</h2>
+            <p class="text-xs leading-relaxed text-[#B3C4DB]">{doc.summary}</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-[#253756] pt-2.5 text-xs">
+            <span class="font-mono text-[#7E93B0]">{doc.updated_at}</span>
+            <span class="font-semibold text-[#FDE68A] whitespace-nowrap">查阅修复步骤 →</span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  <ConversionBox item={championProvider} topicSlugs={['iepl', 'veteran', 'backup']} />
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

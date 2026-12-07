@@ -1,0 +1,133 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { formatPriceCny, formatUnitCost } from '../../lib/format-utils.ts';
+import { getAtlasSummary, scoredProviders } from '../../lib/ranking-engine.ts';
+
+const summary = getAtlasSummary();
+const title = `2027 好用机场推荐大全：${summary.totalBrands} 家稳定高速专线服务商图鉴 — ${siteConfig.site_name}`;
+const description = `2027 靠谱机场推荐图鉴总览：收录 ${summary.totalBrands} 家在售机场实测对比，支持按 IEPL 专线、Trojan 协议与预算快速过滤查看详情。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/providers/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场图鉴' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 sm:p-7 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="rounded-full border border-[#2CB8C8]/40 bg-[#0E2C38] px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+        {summary.totalBrands} 家服务商 · {summary.totalPlans} 档周期方案
+      </span>
+      <span class="font-mono text-xs text-[#7E93B0] whitespace-nowrap">核对日期 {siteConfig.data_updated_at}</span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 靠谱机场推荐图鉴库：{summary.totalBrands} 家在售服务商对比与直达评测
+    </h1>
+    <p class="text-sm leading-relaxed text-[#B3C4DB]">
+      支持按服务商名称、协议类型、专线属性与优惠码实时过滤，点击任意机场名称可查阅完整月付/年付套餐详情与评分拆解。
+    </p>
+
+    <div class="flex flex-wrap items-center gap-2 pt-1">
+      <label for="provider-search-box" class="sr-only">搜索机场名称或协议</label>
+      <input
+        id="provider-search-box"
+        type="search"
+        placeholder="输入名称 / IEPL / Trojan / 优惠码..."
+        class="w-full rounded-full border border-[#344D75] bg-[#09111E] px-4 py-2 text-xs text-[#EAF1F8] placeholder-[#7E93B0] focus:border-[#2CB8C8] focus:outline-none sm:w-80"
+      />
+      <a href="/ranking/" class="rounded-full border border-[#344D75] bg-[#17253D] px-4 py-2 text-xs font-semibold text-[#4FD1DF] whitespace-nowrap hover:border-[#2CB8C8]">
+        查看六维机场排行 →
+      </a>
+    </div>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {scoredProviders.map((item) => {
+      const searchStr = `${item.provider.name} ${item.provider.slug} ${item.lineLabel} ${item.provider.protocols.join(' ')} ${item.provider.promo_code} ${item.provider.plans_summary}`.toLowerCase();
+      return (
+        <article
+          class="js-provider-card flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-4 transition-colors hover:border-[#344D75]"
+          data-search={searchStr}
+        >
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class={`rounded-full px-3 py-0.5 font-mono text-xs font-extrabold whitespace-nowrap ${
+                  item.effectiveRank === 1
+                    ? 'bg-[#2CB8C8] text-[#062129]'
+                    : 'border border-[#253756] bg-[#17253D] text-[#4FD1DF]'
+                }`}>
+                  #{item.effectiveRank} · {item.scoreTotal} 分
+                </span>
+                <span class="rounded-full bg-[#1F1838] px-2.5 py-0.5 text-xs text-[#C4B5FD] whitespace-nowrap">
+                  {item.lineLabel}
+                </span>
+              </div>
+              <span class="font-mono text-xs text-[#7E93B0] whitespace-nowrap">
+                {item.provider.launched_year} 年起
+              </span>
+            </div>
+
+            <h2 class="text-lg font-bold text-[#EAF1F8]">
+              <a href={`/reviews/${item.provider.slug}/`} class="hover:text-[#4FD1DF]">
+                {item.provider.name}
+              </a>
+              <span class="ml-2 font-mono text-xs font-normal text-[#7E93B0]">
+                {item.provider.protocols.join(' / ')}
+              </span>
+            </h2>
+
+            <p class="text-xs leading-relaxed text-[#B3C4DB]">{item.provider.highlight_summary}</p>
+            <p class="rounded-xl border border-[#253756] bg-[#09111E]/75 px-3 py-2 text-xs text-[#EAF1F8]">
+              {item.provider.plans_summary}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#253756] pt-3">
+            <div class="flex items-center gap-3 font-mono text-xs">
+              <span class="text-[#EAF1F8] whitespace-nowrap">月付 {formatPriceCny(item.effectiveMonthlyPrice)}</span>
+              <span class="text-[#4FD1DF] whitespace-nowrap">单价 {formatUnitCost(item.effectiveUnitCostPerGb)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a
+                href={`/reviews/${item.provider.slug}/`}
+                class="rounded-full border border-[#344D75] bg-[#17253D] px-3 py-1.5 text-xs font-semibold text-[#EAF1F8] whitespace-nowrap hover:border-[#2CB8C8]"
+              >
+                实测详情
+              </a>
+              <AffiliateLink
+                href={item.provider.affiliate_url}
+                label="官网"
+                promoCode={item.provider.promo_code}
+                size="sm"
+                variant={item.effectiveRank === 1 ? 'cyan' : 'ghost'}
+              />
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <EditorialDisclaimer compact />
+
+  <script is:inline>
+    (() => {
+      const box = document.getElementById('provider-search-box');
+      const cards = Array.from(document.querySelectorAll('.js-provider-card'));
+      if (!box) return;
+      box.addEventListener('input', () => {
+        const q = box.value.trim().toLowerCase();
+        for (const card of cards) {
+          const text = card.getAttribute('data-search') || '';
+          card.classList.toggle('hidden', Boolean(q) && !text.includes(q));
+        }
+      });
+    })();
+  </script>
+</MidnightAtlasShell>

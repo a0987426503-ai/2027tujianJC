@@ -1,0 +1,49 @@
+---
+import ConversionBox from '../../components/ConversionBox.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import SpecimenReader from '../../components/SpecimenReader.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { findIssueBySlug, siteConfig, troubleshootingManuals } from '../../lib/atlas-store.ts';
+import { championProvider } from '../../lib/ranking-engine.ts';
+import { buildRootUrl } from '../../lib/xml-builders.ts';
+
+export function getStaticPaths() {
+  return troubleshootingManuals.map((i) => ({
+    params: { slug: i.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const doc = findIssueBySlug(slug ?? '');
+if (!doc) {
+  throw new Error(`未找到排障文章: ${slug}`);
+}
+
+const title = `${doc.title} — ${siteConfig.site_name}`;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: doc.title,
+  description: doc.summary,
+  datePublished: doc.updated_at,
+  dateModified: doc.updated_at,
+  mainEntityOfPage: buildRootUrl(`/issues/${doc.slug}/`),
+};
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={doc.summary}
+  canonicalPath={`/issues/${doc.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '排障手册', href: '/issues/' },
+    { label: doc.title.split('：')[0] },
+  ]}
+  schemas={[articleSchema]}
+>
+  <SpecimenReader badge={doc.category} doc={doc} />
+  <ConversionBox item={championProvider} topicSlugs={['iepl', 'veteran', 'backup']} />
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

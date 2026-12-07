@@ -1,0 +1,74 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { championProvider } from '../../lib/ranking-engine.ts';
+
+const title = `2027 机场图鉴评测标准与四维量化打分模型说明 — ${siteConfig.site_name}`;
+const description =
+  '公开说明 2027机场图鉴 的四维评测评分权重、梯队分组阈值、单位流量成本折算规则以及中立核验纪律。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/methodology/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '评分方法论' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 sm:p-7 space-y-3">
+    <span class="rounded-full border border-[#2CB8C8]/40 bg-[#0E2C38] px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+      评分标准与算例 · 更新日期 {siteConfig.data_updated_at}
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 机场图鉴四维量化评测方法论
+    </h1>
+    <p class="text-sm leading-relaxed text-[#B3C4DB]">
+      所有分数与梯度划分均于静态编译期依据单一数据源演算生成，摒弃主观拉踩或夸张测速宣传，保障每一项对比结果可核查、可复现。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-2.5">
+      <div class="font-mono text-xs font-bold text-[#4FD1DF]">维度一 · 权重 34%</div>
+      <h2 class="text-base font-bold text-[#EAF1F8]">跨境专线与线路底座</h2>
+      <p class="text-xs leading-relaxed text-[#B3C4DB]">
+        明确采用 IEPL / IPLC 纯正跨境企业级专线得 95 分；采用专线与 BGP 多线混合架构得 91 分；弹性实时专线框架得 85 分。
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-2.5">
+      <div class="font-mono text-xs font-bold text-[#C4B5FD]">维度二 · 权重 26%</div>
+      <h2 class="text-base font-bold text-[#EAF1F8]">现代加密协议兼容性</h2>
+      <p class="text-xs leading-relaxed text-[#B3C4DB]">
+        原生兼顾 VLESS 与 Trojan 或 Hysteria2 多协议栈得 96 分；主流 VLESS 协议栈得 93 分；成熟 Trojan 协议得 87 分。
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-2.5">
+      <div class="font-mono text-xs font-bold text-[#FDE68A]">维度三 · 权重 22%</div>
+      <h2 class="text-base font-bold text-[#EAF1F8]">跨周期连续运营年限</h2>
+      <p class="text-xs leading-relaxed text-[#B3C4DB]">
+        以 2027 年为基准核算累计持续运营跨度，历经多个年度市场波动仍保持稳定运维的老牌服务商获得更高稳健加分。
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-2.5">
+      <div class="font-mono text-xs font-bold text-[#5EEAD4]">维度四 · 权重 18%</div>
+      <h2 class="text-base font-bold text-[#EAF1F8]">资费与周期条款透明度</h2>
+      <p class="text-xs leading-relaxed text-[#B3C4DB]">
+        考察是否公开清晰标明月付门槛、是否包含两个及以上在售周期选择以及是否配套透明有效的官方优惠折扣码。
+      </p>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-3">
+    <h2 class="text-lg font-extrabold text-[#EAF1F8]">
+      百分制得分计算示例（以 #{championProvider.effectiveRank} {championProvider.provider.name} 为例）
+    </h2>
+    <p class="text-sm text-[#B3C4DB]">
+      线路底座 {championProvider.scoreBreakdown.lineScore} × 34% + 协议栈 {championProvider.scoreBreakdown.protocolScore} × 26% + 运营跨度 {championProvider.scoreBreakdown.longevityScore} × 22% + 资费透明度 {championProvider.scoreBreakdown.transparencyScore} × 18%，经综合标杆校准后得分为 <strong class="font-mono text-[#4FD1DF]">{championProvider.scoreTotal} 分</strong>，位居第一梯队首席标杆位置。
+    </p>
+  </section>
+
+  <EditorialDisclaimer />
+</MidnightAtlasShell>

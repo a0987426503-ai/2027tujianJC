@@ -1,0 +1,64 @@
+---
+import ConversionBox from '../../components/ConversionBox.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { clientManuals, siteConfig } from '../../lib/atlas-store.ts';
+import { countHanzi, estimateReadMinutes } from '../../lib/format-utils.ts';
+import { championProvider } from '../../lib/ranking-engine.ts';
+
+const title = `2027 主流客户端适配图鉴：Clash、Shadowrocket、sing-box 与全平台订阅导入教程 — ${siteConfig.site_name}`;
+const description =
+  '2027 六大主流代理客户端深度适配与订阅导入教程：覆盖 Clash Verge Rev、Shadowrocket 小火箭、sing-box、v2rayN、Stash 与 Quantumult X（圈X）。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/clients/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '客户端图鉴' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <span class="rounded-full border border-[#A78BFA]/40 bg-[#1F1838] px-3 py-0.5 font-mono text-xs font-bold text-[#C4B5FD] whitespace-nowrap">
+      {clientManuals.length} 款主流客户端 · 全端实操图鉴
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 主流代理客户端配置与分流图鉴手册
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      涵盖 Windows、macOS、Linux、iOS、Android 及 Apple TV 全生态主流开源与商业端软件接入及优化指南。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {clientManuals.map((doc) => {
+      const hanzi = countHanzi(doc);
+      const mins = estimateReadMinutes(hanzi);
+      return (
+        <a
+          href={`/clients/${doc.slug}/`}
+          class="flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-3 transition-colors hover:border-[#A78BFA]"
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="rounded-full bg-[#0E2C38] px-2.5 py-0.5 font-semibold text-[#4FD1DF] whitespace-nowrap">
+                {doc.category}
+              </span>
+              <span class="font-mono text-[#7E93B0] whitespace-nowrap">
+                {hanzi} 字 · 约 {mins} 分钟
+              </span>
+            </div>
+            <h2 class="text-base font-bold text-[#EAF1F8]">{doc.title}</h2>
+            <p class="text-xs leading-relaxed text-[#B3C4DB]">{doc.summary}</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-[#253756] pt-2.5 text-xs">
+            <span class="font-mono text-[#7E93B0]">{doc.updated_at}</span>
+            <span class="font-semibold text-[#C4B5FD] whitespace-nowrap">查看手册 →</span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  <ConversionBox item={championProvider} topicSlugs={['trojan', 'iepl', 'backup']} />
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

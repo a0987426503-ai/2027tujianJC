@@ -1,0 +1,120 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+
+const title = `站内机场推荐、优惠码与教程检索 — ${siteConfig.site_name}`;
+const description = `快速检索 ${siteConfig.site_name} 站内收录的 20 家机场评测、优惠码、8 大场景专题与 24 篇选型排障干货文章。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/search/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '站内检索' }]}
+  noindex={true}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-4">
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      站内服务商、优惠码与干货教程实时检索
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      支持输入品牌名称（如环球梯）、协议关键词（VLESS / Trojan / IEPL）、客户端软件（Clash / 小火箭）或排障症状关键词实时检索全站索引。
+    </p>
+    <form id="atlas-search-form" action="/search/" method="get" class="flex flex-wrap gap-2.5">
+      <label for="atlas-search-query" class="sr-only">搜索关键词</label>
+      <input
+        id="atlas-search-query"
+        name="q"
+        type="search"
+        placeholder="输入服务商、优惠码、协议或教程关键词..."
+        class="flex-1 min-w-[220px] rounded-full border border-[#344D75] bg-[#09111E] px-4 py-2.5 text-sm text-[#EAF1F8] placeholder-[#7E93B0] focus:border-[#2CB8C8] focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="cursor-pointer rounded-full bg-[#2CB8C8] px-6 py-2.5 text-xs font-bold text-[#062129] whitespace-nowrap hover:bg-[#4FD1DF] sm:text-sm"
+      >
+        立即检索
+      </button>
+    </form>
+    <div id="atlas-search-status" class="text-xs font-mono text-[#4FD1DF]">
+      正在加载全站索引...
+    </div>
+  </section>
+
+  <section id="atlas-search-results" class="grid gap-3 md:grid-cols-2"></section>
+
+  <EditorialDisclaimer compact />
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('atlas-search-query');
+      const form = document.getElementById('atlas-search-form');
+      const status = document.getElementById('atlas-search-status');
+      const container = document.getElementById('atlas-search-results');
+      if (!input || !container || !status) return;
+
+      let indexItems = [];
+
+      function renderResults(rawQuery) {
+        const q = (rawQuery || '').trim().toLowerCase();
+        const hits = q
+          ? indexItems.filter((doc) => {
+              const hay = `${doc.kind} ${doc.title} ${doc.summary} ${doc.keywords}`.toLowerCase();
+              return hay.includes(q);
+            })
+          : indexItems.slice(0, 12);
+
+        status.textContent = q
+          ? `关键词 “${rawQuery}” 共命中 ${hits.length} 条结果`
+          : `已加载全站 ${indexItems.length} 条索引，默认展示精选前 12 条`;
+
+        container.innerHTML = '';
+        for (const item of hits) {
+          const card = document.createElement('a');
+          card.href = item.url;
+          card.className =
+            'rounded-2xl border border-[#253756] bg-[#101B2E] p-4 space-y-1.5 hover:border-[#2CB8C8] transition-colors block';
+
+          const badge = document.createElement('div');
+          badge.className = 'font-mono text-[11px] font-bold text-[#4FD1DF]';
+          badge.textContent = item.kind;
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'text-sm font-bold text-[#EAF1F8]';
+          titleEl.textContent = item.title;
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs leading-relaxed text-[#B3C4DB]';
+          descEl.textContent = item.summary;
+
+          card.appendChild(badge);
+          card.appendChild(titleEl);
+          card.appendChild(descEl);
+          container.appendChild(card);
+        }
+      }
+
+      fetch('/search-index.json')
+        .then((res) => res.json())
+        .then((data) => {
+          indexItems = Array.isArray(data) ? data : [];
+          const params = new URLSearchParams(window.location.search);
+          const initQ = params.get('q') || '';
+          if (initQ) input.value = initQ;
+          renderResults(initQ);
+        })
+        .catch(() => {
+          status.textContent = '索引加载失败，请刷新重试。';
+        });
+
+      input.addEventListener('input', () => renderResults(input.value));
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          renderResults(input.value);
+        });
+      }
+    })();
+  </script>
+</MidnightAtlasShell>

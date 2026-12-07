@@ -1,0 +1,30 @@
+---
+import { siteConfig } from '../lib/atlas-store.ts';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 sm:p-6 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-base font-bold text-[#EAF1F8]">
+      {siteConfig.atlas_meta.disclosure_heading}
+    </h2>
+    <span class="rounded-full border border-[#253756] bg-[#17253D] px-3 py-0.5 font-mono text-[11px] text-[#7E93B0] whitespace-nowrap">
+      更新日期 {siteConfig.data_updated_at}
+    </span>
+  </div>
+  <div class="grid gap-3 text-xs leading-relaxed text-[#B3C4DB] sm:grid-cols-2">
+    <p>{siteConfig.disclosure.neutrality_statement}</p>
+    <p>{siteConfig.disclosure.affiliate_disclosure}</p>
+    {!compact && (
+      <>
+        <p>{siteConfig.disclosure.methodology_note}</p>
+        <p>{siteConfig.disclosure.no_fabrication_policy}</p>
+      </>
+    )}
+  </div>
+</section>

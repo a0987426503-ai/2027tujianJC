@@ -1,0 +1,80 @@
+---
+import { allTopics } from '../lib/atlas-store.ts';
+import { formatPriceCny, formatUnitCost } from '../lib/format-utils.ts';
+import type { ScoredProvider } from '../types/atlas.ts';
+import AffiliateLink from './AffiliateLink.astro';
+
+interface Props {
+  item: ScoredProvider;
+  heading?: string;
+  topicSlugs?: string[];
+}
+
+const {
+  item,
+  heading = '2027 实测选型延伸通道',
+  topicSlugs = ['iepl', 'budget', 'veteran'],
+} = Astro.props;
+const { provider } = item;
+const linkedTopics = allTopics.filter((t) => topicSlugs.includes(t.slug)).slice(0, 3);
+---
+
+<section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 sm:p-6 space-y-4">
+  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-[#0E2C38] border border-[#2CB8C8]/40 px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+          {heading}
+        </span>
+        <span class="rounded-full bg-[#17253D] px-2.5 py-0.5 font-mono text-xs text-[#B3C4DB] whitespace-nowrap">
+          综合排位 #{item.effectiveRank}
+        </span>
+        <span class="rounded-full bg-[#1F1838] px-2.5 py-0.5 text-xs text-[#C4B5FD] whitespace-nowrap">
+          {item.tierLabel}
+        </span>
+      </div>
+      <div class="text-lg font-bold text-[#EAF1F8]">
+        {provider.name} — {provider.plans_summary}
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#B3C4DB]">
+        <span class="whitespace-nowrap">月付门槛：<strong class="font-mono text-[#EAF1F8] tabular-nums">{formatPriceCny(item.effectiveMonthlyPrice)}</strong></span>
+        <span class="whitespace-nowrap">单GB折算：<strong class="font-mono text-[#4FD1DF] tabular-nums">{formatUnitCost(item.effectiveUnitCostPerGb)}</strong></span>
+        <span class="whitespace-nowrap">传输底座：<strong class="text-[#EAF1F8]">{item.lineLabel}</strong></span>
+        <span class="whitespace-nowrap">核对更新：<strong class="font-mono text-[#EAF1F8]">{provider.data_updated_at}</strong></span>
+      </div>
+    </div>
+
+    <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+      <AffiliateLink
+        href={provider.affiliate_url}
+        label={`前往 ${provider.name} 官网`}
+        promoCode={provider.promo_code}
+        variant="cyan"
+      />
+      <a
+        href={`/reviews/${provider.slug}/`}
+        class="inline-flex shrink-0 items-center rounded-full border border-[#344D75] bg-[#17253D] px-4 py-2 text-xs font-semibold text-[#EAF1F8] whitespace-nowrap hover:border-[#2CB8C8] hover:text-[#4FD1DF]"
+      >
+        查看实测详情
+      </a>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2 border-t border-[#253756] pt-3.5 text-xs">
+    <span class="text-[#7E93B0] whitespace-nowrap">直达对比与专题：</span>
+    <a href="/ranking/" class="rounded-full border border-[#253756] bg-[#17253D] px-3 py-1 text-[#4FD1DF] whitespace-nowrap hover:border-[#2CB8C8]">
+      2027 机场排行
+    </a>
+    <a href="/providers/" class="rounded-full border border-[#253756] bg-[#17253D] px-3 py-1 text-[#B3C4DB] whitespace-nowrap hover:border-[#A78BFA] hover:text-[#C4B5FD]">
+      20 家机场图鉴
+    </a>
+    {linkedTopics.map((t) => (
+      <a
+        href={`/recommend/${t.slug}/`}
+        class="rounded-full border border-[#253756] bg-[#17253D] px-3 py-1 text-[#C4B5FD] whitespace-nowrap hover:border-[#A78BFA]"
+      >
+        {t.title.split('：')[0]}
+      </a>
+    ))}
+  </div>
+</section>

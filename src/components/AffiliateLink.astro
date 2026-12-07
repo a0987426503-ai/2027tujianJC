@@ -1,0 +1,47 @@
+---
+interface Props {
+  href: string;
+  label?: string;
+  promoCode?: string;
+  variant?: 'cyan' | 'violet' | 'ghost';
+  size?: 'sm' | 'md';
+}
+
+const {
+  href,
+  label = '前往官网',
+  promoCode = '',
+  variant = 'cyan',
+  size = 'md',
+} = Astro.props;
+
+const directUrl = href.trim();
+if (!directUrl.startsWith('https://') || directUrl.includes('/go/')) {
+  throw new Error(`违规推广链接格式，必须直接保留原始外链: ${directUrl}`);
+}
+
+const baseStyle =
+  'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-all';
+const padStyle = size === 'sm' ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-2 text-xs sm:text-sm';
+const toneStyle =
+  variant === 'cyan'
+    ? 'bg-[#2CB8C8] text-[#062129] hover:bg-[#4FD1DF] shadow-sm shadow-[#2CB8C8]/25'
+    : variant === 'violet'
+      ? 'bg-[#A78BFA] text-[#170F2E] hover:bg-[#C4B5FD]'
+      : 'border border-[#344D75] bg-[#17253D] text-[#EAF1F8] hover:border-[#2CB8C8] hover:text-[#4FD1DF]';
+---
+
+<a
+  href={directUrl}
+  target="_blank"
+  rel="nofollow sponsored noopener noreferrer"
+  data-affiliate-direct="true"
+  class={`${baseStyle} ${padStyle} ${toneStyle}`}
+>
+  <span class="whitespace-nowrap">{label}</span>
+  {promoCode && (
+    <span class="rounded-full bg-black/20 px-2 py-0.5 font-mono text-[11px] font-bold whitespace-nowrap">
+      码 {promoCode}
+    </span>
+  )}
+</a>

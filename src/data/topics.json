@@ -1,0 +1,74 @@
+[
+  {
+    "id": "topic-budget",
+    "slug": "budget",
+    "title": "2027 便宜机场推荐专题：低门槛月付入门方案精选",
+    "keyword_level": 4,
+    "target_keywords": ["便宜机场推荐", "低价机场推荐", "月付机场推荐"],
+    "summary": "汇总主推月付起步门槛低、初次验线压力轻的稳健服务商，兼顾日常网页检索与单位流量性价比。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-annual",
+    "slug": "annual",
+    "title": "2027 年付高性价比机场推荐专题：长周期省心优选",
+    "keyword_level": 4,
+    "target_keywords": ["年付机场推荐", "高性价比机场推荐", "机场优惠码"],
+    "summary": "对比年度长持包与月付折算单价，厘清按月重置配额与整年共享总额之间的实际使用差异。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-iepl",
+    "slug": "iepl",
+    "title": "2027 专线机场推荐专题：IEPL / IPLC 晚高峰稳定之选",
+    "keyword_level": 5,
+    "target_keywords": ["专线机场推荐", "稳定机场推荐", "高速机场推荐"],
+    "summary": "聚焦明确配备 IEPL 或 IPLC 跨境专线的稳健服务商，帮助远程协作、视频会议与流媒体播放避开晚高峰公网拥堵。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-non-expiring",
+    "slug": "non-expiring",
+    "title": "2027 不限时流量包机场推荐：按量计费与备用容灾方案",
+    "keyword_level": 4,
+    "target_keywords": ["不限时机场推荐", "按量机场推荐", "备用机场推荐"],
+    "summary": "梳理提供一次性买断不限时流量包的服务商方案，适合低频使用或作为主力线路的长期热备通道。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-high-traffic",
+    "slug": "high-traffic",
+    "title": "2027 高速大流量机场推荐专题：高清影音与团队开发优选",
+    "keyword_level": 4,
+    "target_keywords": ["高速机场推荐", "大流量机场推荐", "好用机场推荐"],
+    "summary": "针对多端并行、4K 高清流媒体观看与大体积工程包拉取场景，精选月度高配额大流量套餐。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-veteran",
+    "slug": "veteran",
+    "title": "2027 靠谱老牌机场推荐专题：跨周期稳健交付精选",
+    "keyword_level": 5,
+    "target_keywords": ["老牌机场推荐", "靠谱机场推荐", "稳定机场推荐"],
+    "summary": "严选经历多个年度路由波动考验、连续保持客户端模板更新与线路运维的老牌服务商。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-trojan",
+    "slug": "trojan",
+    "title": "2027 VLESS 与 Trojan 现代协议机场推荐：全端高兼容精选",
+    "keyword_level": 4,
+    "target_keywords": ["VLESS机场推荐", "Trojan机场推荐", "好用机场推荐"],
+    "summary": "筛选原生支持 VLESS 或 Trojan 现代加密协议栈的机场方案，确保桌面、移动与开源内核开箱顺畅兼容。",
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "topic-backup",
+    "slug": "backup",
+    "title": "2027 主备双线机场推荐专题：低成本容灾搭配指南",
+    "keyword_level": 4,
+    "target_keywords": ["备用机场推荐", "机场推荐 2027", "稳定机场推荐"],
+    "summary": "挑选适合充当热备链路的高性价比月付与不限时流量包机场，解决单线例行维护时的断连困扰。",
+    "updated_at": "2027-01-01"
+  }
+]

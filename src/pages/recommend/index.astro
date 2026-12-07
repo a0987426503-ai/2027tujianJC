@@ -1,0 +1,67 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { allTopics, siteConfig } from '../../lib/atlas-store.ts';
+import { getProvidersForTopic } from '../../lib/ranking-engine.ts';
+
+const title = `机场推荐 2027 八大高频场景专题：便宜月付、专线高速与老牌稳定选型 — ${siteConfig.site_name}`;
+const description =
+  '2027 机场推荐八大核心采购场景合集：涵盖便宜入门月付、高性价比年付、IEPL 专线节点、不限时流量包、大流量影音、老牌服务与现代协议适配。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/recommend/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '场景专题' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <span class="rounded-full border border-[#2CB8C8]/40 bg-[#0E2C38] px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+      八大场景精准分流 · {siteConfig.data_updated_at}
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 机场推荐八大高频场景选型专题
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      根据实际预算结构、周期灵活度、跨境专线要求与多端兼容偏好划分八大专题入口，每个专题均由环球梯领衔呈现匹配方案。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {allTopics.map((topic) => {
+      const matched = getProvidersForTopic(topic.slug);
+      return (
+        <article class="flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-3 transition-colors hover:border-[#2CB8C8]">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="rounded-full bg-[#1F1838] px-2.5 py-0.5 font-mono text-[#C4B5FD] whitespace-nowrap">
+                匹配 {matched.length} 家方案
+              </span>
+              <span class="font-mono text-[#7E93B0] whitespace-nowrap">{topic.updated_at}</span>
+            </div>
+            <h2 class="text-lg font-bold text-[#EAF1F8]">
+              <a href={`/recommend/${topic.slug}/`} class="hover:text-[#4FD1DF]">
+                {topic.title}
+              </a>
+            </h2>
+            <p class="text-xs leading-relaxed text-[#B3C4DB]">{topic.summary}</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-[#253756] pt-3 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              {topic.target_keywords.map((kw) => (
+                <span class="rounded-full border border-[#253756] bg-[#09111E] px-2.5 py-0.5 text-[11px] text-[#7E93B0] whitespace-nowrap">
+                  {kw}
+                </span>
+              ))}
+            </div>
+            <a href={`/recommend/${topic.slug}/`} class="font-semibold text-[#4FD1DF] whitespace-nowrap hover:underline">
+              查看专题 →
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

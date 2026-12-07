@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Atlas Palette — completely distinct from all 9 reference themes */
+  --atlas-canvas: #09111e;
+  --atlas-surface: #101b2e;
+  --atlas-elevated: #17253d;
+  --atlas-elevated-hover: #1e304e;
+  --atlas-border: #253756;
+  --atlas-border-strong: #344d75;
+  --atlas-ink: #eaf1f8;
+  --atlas-ink-sub: #b3c4db;
+  --atlas-ink-muted: #7e93b0;
+
+  /* Primary: Glacier Cyan / Cerulean-Aqua */
+  --atlas-cyan: #2cb8c8;
+  --atlas-cyan-bright: #4fd1df;
+  --atlas-cyan-deep: #219aa8;
+  --atlas-cyan-ink: #062129;
+  --atlas-cyan-soft: #0e2c38;
+
+  /* Accent: Twilight Lavender */
+  --atlas-violet: #a78bfa;
+  --atlas-violet-soft: #1f1838;
+  --atlas-violet-ink: #ddd6fe;
+
+  /* Warm Honey Highlight */
+  --atlas-honey: #f0b45b;
+  --atlas-honey-soft: #282012;
+  --atlas-honey-ink: #fde68a;
+
+  /* Tier Status Tones */
+  --atlas-tier1-bg: #0f2c33;
+  --atlas-tier1-fg: #5eead4;
+  --atlas-tier2-bg: #1f1838;
+  --atlas-tier2-fg: #c4b5fd;
+  --atlas-tier3-bg: #262015;
+  --atlas-tier3-fg: #fcd34d;
+}
+
+@layer base {
+  html {
+    background-color: var(--atlas-canvas);
+    color: var(--atlas-ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI",
+      system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--atlas-canvas);
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(44, 184, 200, 0.12), transparent),
+      radial-gradient(ellipse 55% 35% at 88% 12%, rgba(167, 139, 250, 0.08), transparent);
+    color: var(--atlas-ink);
+  }
+
+  ::selection {
+    background-color: #2cb8c8;
+    color: #062129;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

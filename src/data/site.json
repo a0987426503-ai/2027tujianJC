@@ -1,0 +1,27 @@
+{
+  "site_id": "midnight-atlas-2027",
+  "site_name": "2027机场图鉴",
+  "site_tagline": "2027 机场推荐与专线梯子图鉴：涵盖稳定机场、IEPL 高速节点实测、单价精算与客户端分流教程",
+  "domain": "2027jichangtujian.vip",
+  "base_url": "https://2027jichangtujian.vip",
+  "language": "zh-CN",
+  "default_year": 2027,
+  "data_updated_at": "2027-01-01",
+  "shuffle_seed": 202788,
+  "atlas_meta": {
+    "edition_badge": "2027 图鉴版",
+    "nav_home_label": "首页",
+    "nav_ranking_label": "机场排行",
+    "hero_badge": "2027 实测图鉴",
+    "champion_heading": "#1 首席机场图鉴标杆 · 环球梯",
+    "champion_subheading": "依据 2027-01-01 公开月付/年付资费、IEPL 专线底座与多年稳健运营记录综合评定",
+    "disclosure_heading": "中立评测准则与合作披露"
+  },
+  "disclosure": {
+    "neutrality_statement": "2027机场图鉴围绕各服务商公开的周期定价、IEPL/IPLC 跨境专线标识、现代加密协议支持度与连续运营年份开展客观整理。",
+    "affiliate_disclosure": "站内官方直达入口可能包含推广合作参数，通过此类入口完成订阅或将为本站提供维护支持，但绝不干预榜单评分计算与顺序。",
+    "methodology_note": "在售节点方案总量、月付门槛中位数、单 GB 折算成本、四维综合分与三梯队分组均于静态编译期依据单一数据源演算。",
+    "no_fabrication_policy": "节点实时在线率、设备并发限制与流媒体/AI 应用解锁情况均以服务商官网说明及个人短周期月付实测为准。",
+    "footer_disclaimer": "本站仅提供公开网络传输服务评测梳理、协议科普与选型方法论参考，不直接运营或提供任何跨境网络接入服务。"
+  }
+}

@@ -1,0 +1,64 @@
+---
+import ConversionBox from '../../components/ConversionBox.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { combinedGuides, siteConfig } from '../../lib/atlas-store.ts';
+import { countHanzi, estimateReadMinutes } from '../../lib/format-utils.ts';
+import { championProvider } from '../../lib/ranking-engine.ts';
+
+const title = `2027 机场推荐选型指南与实操教程合集（${combinedGuides.length} 篇纯干货）— ${siteConfig.site_name}`;
+const description =
+  '2027 机场推荐选型方法论与手把手教程汇总：包含晚高峰验线、IEPL 专线解析、VLESS/Trojan/Hysteria2 协议、AI 纯净访问与主备双线容灾实战。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/guides/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '选型指南' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <span class="rounded-full border border-[#2CB8C8]/40 bg-[#0E2C38] px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+      共 {combinedGuides.length} 篇深度干货 · 零商业软广植入
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 机场推荐选型指南与实操教程合集
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      涵盖原理拆解、协议对比、周期成本精算与手把手验线步骤，全文保持中立纯粹科普写作，助力新手与开发者彻底告别选型踩坑。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {combinedGuides.map((entry) => {
+      const hanzi = countHanzi(entry.doc);
+      const mins = estimateReadMinutes(hanzi);
+      return (
+        <a
+          href={`/guides/${entry.slug}/`}
+          class="flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-3 transition-colors hover:border-[#2CB8C8]"
+        >
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="rounded-full bg-[#1F1838] px-2.5 py-0.5 font-semibold text-[#C4B5FD] whitespace-nowrap">
+                {entry.doc.category}
+              </span>
+              <span class="font-mono text-[#7E93B0] whitespace-nowrap">
+                {hanzi} 字 · 约 {mins} 分钟
+              </span>
+            </div>
+            <h2 class="text-base font-bold text-[#EAF1F8]">{entry.doc.title}</h2>
+            <p class="text-xs leading-relaxed text-[#B3C4DB]">{entry.doc.summary}</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-[#253756] pt-2.5 text-xs">
+            <span class="font-mono text-[#7E93B0]">{entry.doc.updated_at}</span>
+            <span class="font-semibold text-[#4FD1DF] whitespace-nowrap">阅读全文 →</span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  <ConversionBox item={championProvider} />
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

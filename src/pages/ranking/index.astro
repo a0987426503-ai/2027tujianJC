@@ -1,0 +1,123 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import ChampionSpecimenCard from '../../components/ChampionSpecimenCard.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { formatPriceCny, formatUnitCost } from '../../lib/format-utils.ts';
+import { championProvider, getSixLeaderboards } from '../../lib/ranking-engine.ts';
+
+const boards = getSixLeaderboards();
+const title = `2027 机场排行：稳定高速专线、便宜月付与高性价比梯子六维榜单 — ${siteConfig.site_name}`;
+const description =
+  '2027 机场排行完整榜单：涵盖综合推荐榜、便宜月付榜、单 GB 性价比榜、IEPL 专线榜、现代协议榜与年付省钱榜，直观筛选稳定靠谱机场推荐方案。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/ranking/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场排行' }]}
+>
+  <section class="grid gap-5 lg:grid-cols-12 lg:items-stretch">
+    <div class="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-6 sm:p-7 space-y-4">
+      <div class="space-y-3">
+        <span class="rounded-full border border-[#2CB8C8]/40 bg-[#0E2C38] px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+          2027 机场排行 · 更新于 {siteConfig.data_updated_at}
+        </span>
+        <h1 class="text-2xl font-extrabold leading-tight text-[#EAF1F8] sm:text-3xl">
+          2027 机场排行六维实测总榜：稳定专线与性价比梯度对比
+        </h1>
+        <p class="text-sm leading-relaxed text-[#B3C4DB]">
+          根据专线传输架构、月付门槛、单 GB 流量折算成本、现代协议栈支持度与年付长持价值划分为六组独立排行切面，帮助不同场景用户迅速锁定最匹配的高质量节点方案。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 border-t border-[#253756] pt-4">
+        {boards.map((b) => (
+          <a
+            href={`#board-${b.key}`}
+            class="rounded-full border border-[#253756] bg-[#17253D] px-3.5 py-1.5 text-xs font-semibold text-[#EAF1F8] whitespace-nowrap hover:border-[#2CB8C8] hover:text-[#4FD1DF]"
+          >
+            {b.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 flex">
+      <div class="w-full flex">
+        <ChampionSpecimenCard item={championProvider} badgeText="六维榜单首席推荐" />
+      </div>
+    </div>
+  </section>
+
+  <div class="space-y-6">
+    {boards.map((board) => (
+      <section
+        id={`board-${board.key}`}
+        class="scroll-mt-24 rounded-2xl border border-[#253756] bg-[#101B2E] p-5 sm:p-6 space-y-3"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#EAF1F8] sm:text-xl">{board.label}</h2>
+            <p class="mt-0.5 text-xs text-[#7E93B0]">{board.caption}</p>
+          </div>
+          <span class="rounded-full border border-[#253756] bg-[#17253D] px-3 py-1 font-mono text-xs text-[#C4B5FD] whitespace-nowrap">
+            TOP {board.items.length}
+          </span>
+        </div>
+
+        <div class="atlas-table-scroll rounded-xl border border-[#253756]">
+          <table class="min-w-full border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-[#17253D] text-[#EAF1F8]">
+              <tr>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">排位</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">服务商</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">传输底座</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">协议栈</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">月付起步</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">单GB折算</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">综合分</th>
+                <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">直达官网</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#253756]">
+              {board.items.map((item, idx) => (
+                <tr class="hover:bg-[#17253D]/55">
+                  <td class="px-4 py-3 font-mono font-bold text-[#4FD1DF] whitespace-nowrap">
+                    #{idx + 1}
+                    {idx + 1 !== item.effectiveRank && (
+                      <span class="ml-1 text-[11px] font-normal text-[#7E93B0]">(总#{item.effectiveRank})</span>
+                    )}
+                  </td>
+                  <td class="px-4 py-3 font-bold text-[#EAF1F8] whitespace-nowrap">
+                    <a href={`/reviews/${item.provider.slug}/`} class="hover:text-[#4FD1DF]">
+                      {item.provider.name}
+                    </a>
+                  </td>
+                  <td class="px-4 py-3 text-[#B3C4DB] whitespace-nowrap">{item.lineLabel}</td>
+                  <td class="px-4 py-3 font-mono text-[#C4B5FD] whitespace-nowrap">{item.provider.protocols.join(' / ')}</td>
+                  <td class="px-4 py-3 font-mono text-[#EAF1F8] tabular-nums whitespace-nowrap">{formatPriceCny(item.effectiveMonthlyPrice)}</td>
+                  <td class="px-4 py-3 font-mono text-[#4FD1DF] tabular-nums whitespace-nowrap">{formatUnitCost(item.effectiveUnitCostPerGb)}</td>
+                  <td class="px-4 py-3 font-mono font-bold text-[#EAF1F8] tabular-nums whitespace-nowrap">{item.scoreTotal}</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <AffiliateLink
+                      href={item.provider.affiliate_url}
+                      label="前往官网"
+                      promoCode={item.provider.promo_code}
+                      size="sm"
+                      variant={idx === 0 ? 'cyan' : 'ghost'}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <EditorialDisclaimer />
+</MidnightAtlasShell>

@@ -1,0 +1,50 @@
+---
+import { getPrimaryOrigin } from '../lib/site-origin.ts';
+import { siteConfig } from '../lib/atlas-store.ts';
+import type { BreadcrumbNode, JsonLdNode } from '../types/atlas.ts';
+
+interface Props {
+  breadcrumbs?: BreadcrumbNode[];
+  schemas?: JsonLdNode[];
+  pageUrl: string;
+}
+
+const { breadcrumbs = [], schemas = [], pageUrl } = Astro.props;
+const origin = getPrimaryOrigin().replace(/\/$/, '');
+
+const websiteSchema: JsonLdNode = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.site_name,
+  url: `${origin}/`,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${origin}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const breadcrumbSchema: JsonLdNode | null =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.label,
+          ...(crumb.href ? { item: `${origin}${crumb.href}` } : { item: pageUrl }),
+        })),
+      }
+    : null;
+
+const allSchemas = [
+  websiteSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...schemas,
+];
+---
+
+{allSchemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

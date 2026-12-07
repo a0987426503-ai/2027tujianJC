@@ -1,0 +1,113 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { formatPriceCny, formatUnitCost } from '../../lib/format-utils.ts';
+import { scoredProviders } from '../../lib/ranking-engine.ts';
+
+const groups = [
+  {
+    key: 'tier1',
+    title: '第一梯队 · 稳健基准组',
+    badgeClass: 'bg-[#0F2C33] text-[#5EEAD4]',
+    borderClass: 'border-[#2CB8C8]/40',
+    desc: '兼具多年持续交付能力、IEPL/IPLC 跨境专线或高可靠性冗余架构，适合作为主力长期订阅。',
+    items: scoredProviders.filter((p) => p.tierKey === 'tier1'),
+  },
+  {
+    key: 'tier2',
+    title: '第二梯队 · 场景备选组',
+    badgeClass: 'bg-[#1F1838] text-[#C4B5FD]',
+    borderClass: 'border-[#A78BFA]/40',
+    desc: '在超大月付容量、不限时流量包或双协议兼容领域表现亮眼，适合特定场景主选或副线容灾。',
+    items: scoredProviders.filter((p) => p.tierKey === 'tier2'),
+  },
+  {
+    key: 'tier3',
+    title: '第三梯队 · 轻量灵活优选',
+    badgeClass: 'bg-[#262015] text-[#FCD34D]',
+    borderClass: 'border-[#F0B45B]/40',
+    desc: '低门槛月付试错友好或新锐上线弹性套餐，推荐以单月短周期验线后按实际需求灵活搭配。',
+    items: scoredProviders.filter((p) => p.tierKey === 'tier3'),
+  },
+];
+
+const title = `2027 稳定机场推荐三梯队分级榜：老牌专线与轻量备选格局 — ${siteConfig.site_name}`;
+const description =
+  '2027 稳定机场推荐三梯队分级评估：基于跨境专线底座、协议兼容度、运营年份与资费透明度的客观分层图鉴。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/tier-list/"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '机场排行', href: '/ranking/' },
+    { label: '三梯队榜单' },
+  ]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <span class="rounded-full border border-[#2CB8C8]/40 bg-[#0E2C38] px-3 py-0.5 font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">
+      2027 稳健梯队划分 · 更新于 {siteConfig.data_updated_at}
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 稳定机场推荐三梯队格局：主力专线与备选容灾分组
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      将 20 家服务商依据四维综合评分与专线架构划分为三大梯度，清晰区分长期主力优选与低成本灵活备选。
+    </p>
+  </section>
+
+  <div class="space-y-6">
+    {groups.map((grp) => (
+      <section class={`rounded-2xl border ${grp.borderClass} bg-[#101B2E] p-5 sm:p-6 space-y-4`}>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class={`rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap ${grp.badgeClass}`}>
+              {grp.title}
+            </span>
+            <p class="mt-2 text-xs text-[#B3C4DB]">{grp.desc}</p>
+          </div>
+          <span class="font-mono text-xs font-bold text-[#EAF1F8] whitespace-nowrap">
+            共 {grp.items.length} 家
+          </span>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          {grp.items.map((item) => (
+            <article class="flex flex-col justify-between rounded-xl border border-[#253756] bg-[#09111E]/75 p-4 space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <a href={`/reviews/${item.provider.slug}/`} class="text-base font-bold text-[#EAF1F8] hover:text-[#4FD1DF]">
+                    #{item.effectiveRank} {item.provider.name}
+                  </a>
+                  <span class="font-mono text-xs font-bold text-[#4FD1DF] whitespace-nowrap">{item.scoreTotal} 分</span>
+                </div>
+                <div class="font-mono text-xs text-[#7E93B0]">
+                  {item.lineLabel} · {item.provider.protocols.join('/')} · 月付 {formatPriceCny(item.effectiveMonthlyPrice)} · {formatUnitCost(item.effectiveUnitCostPerGb)}
+                </div>
+                <p class="text-xs text-[#B3C4DB]">{item.provider.plans_summary}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 border-t border-[#253756] pt-2.5">
+                <a href={`/reviews/${item.provider.slug}/`} class="text-xs font-semibold text-[#C4B5FD] whitespace-nowrap hover:underline">
+                  查看评测详情 →
+                </a>
+                <AffiliateLink
+                  href={item.provider.affiliate_url}
+                  label="直达官网"
+                  promoCode={item.provider.promo_code}
+                  size="sm"
+                  variant={item.effectiveRank === 1 ? 'cyan' : 'ghost'}
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

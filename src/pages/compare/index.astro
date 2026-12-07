@@ -1,0 +1,60 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { formatPriceCny, formatUnitCost } from '../../lib/format-utils.ts';
+import { getComparePairs } from '../../lib/ranking-engine.ts';
+
+const pairs = getComparePairs();
+const title = `2027 热门机场推荐 1v1 对比中心：同档位专线稳定性与性价比解析 — ${siteConfig.site_name}`;
+const description =
+  '2027 热门专线机场两两 1v1 并排对比合集，直观对比月付入门门槛、单 GB 流量成本、IEPL 线路底座与支持协议。';
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/compare/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '1v1 对比' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <span class="rounded-full border border-[#A78BFA]/40 bg-[#1F1838] px-3 py-0.5 font-mono text-xs font-bold text-[#C4B5FD] whitespace-nowrap">
+      精选六强两两同屏对照（共 {pairs.length} 组）
+    </span>
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 热门专线机场推荐 1v1 横向对比合集
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      选取前六强主力代表组成 15 组热门一对一对比专页，帮助在两家候选之间犹豫不决的用户快速定夺。
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {pairs.map((pair) => (
+      <a
+        href={`/compare/${pair.pairSlug}/`}
+        class="flex flex-col justify-between rounded-2xl border border-[#253756] bg-[#101B2E] p-5 space-y-3 transition-colors hover:border-[#2CB8C8]"
+      >
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-mono text-[#7E93B0]">
+            <span>#{pair.left.effectiveRank} vs #{pair.right.effectiveRank}</span>
+            <span class="text-[#4FD1DF]">点击看 1v1 对比 →</span>
+          </div>
+          <h2 class="text-base font-extrabold text-[#EAF1F8]">
+            {pair.left.provider.name} vs {pair.right.provider.name}
+          </h2>
+          <div class="text-xs text-[#B3C4DB] space-y-1">
+            <div>
+              {pair.left.provider.name}：{formatPriceCny(pair.left.effectiveMonthlyPrice)} · {formatUnitCost(pair.left.effectiveUnitCostPerGb)}
+            </div>
+            <div>
+              {pair.right.provider.name}：{formatPriceCny(pair.right.effectiveMonthlyPrice)} · {formatUnitCost(pair.right.effectiveUnitCostPerGb)}
+            </div>
+          </div>
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

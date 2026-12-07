@@ -1,0 +1,117 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { allPlans, siteConfig } from '../../lib/atlas-store.ts';
+import { formatPeriodLabel, formatPriceCny, formatResetLabel } from '../../lib/format-utils.ts';
+import { getAtlasSummary, scoredProviders } from '../../lib/ranking-engine.ts';
+
+const summary = getAtlasSummary();
+const brandMap = new Map(scoredProviders.map((s) => [s.provider.id, s]));
+
+const monthlyPlans = allPlans.filter((p) => p.period === 'month').length;
+const annualPlans = allPlans.filter((p) => p.period === 'year').length;
+const onetimePlans = allPlans.filter((p) => p.period === 'one_time').length;
+
+const title = `2027 机场推荐套餐价格与流量档位对比分布库 — ${siteConfig.site_name}`;
+const description = `汇集 ${summary.totalBrands} 家在售服务商共 ${summary.totalPlans} 档月付、年付及不限时流量包定价与配额重置分布，助力快速对比单价成本。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/database/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '价格分布库' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-4">
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 机场推荐套餐价格与周期流量分布全览
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      汇总全部 {summary.totalPlans} 档公开在售方案的付费周期、流量配额、重置规律与对应单价水平，支持按周期过滤查看。
+    </p>
+    <div class="flex flex-wrap gap-2.5 text-xs">
+      <button type="button" data-plan-filter="all" class="js-plan-btn cursor-pointer rounded-full bg-[#2CB8C8] px-3.5 py-1.5 font-bold text-[#062129] whitespace-nowrap">
+        全部方案 ({allPlans.length})
+      </button>
+      <button type="button" data-plan-filter="month" class="js-plan-btn cursor-pointer rounded-full border border-[#253756] bg-[#17253D] px-3.5 py-1.5 font-semibold text-[#B3C4DB] whitespace-nowrap">
+        月付档 ({monthlyPlans})
+      </button>
+      <button type="button" data-plan-filter="year" class="js-plan-btn cursor-pointer rounded-full border border-[#253756] bg-[#17253D] px-3.5 py-1.5 font-semibold text-[#B3C4DB] whitespace-nowrap">
+        年付特惠 ({annualPlans})
+      </button>
+      <button type="button" data-plan-filter="one_time" class="js-plan-btn cursor-pointer rounded-full border border-[#253756] bg-[#17253D] px-3.5 py-1.5 font-semibold text-[#B3C4DB] whitespace-nowrap">
+        不限时流量包 ({onetimePlans})
+      </button>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-5 sm:p-6">
+    <div class="atlas-table-scroll rounded-xl border border-[#253756]">
+      <table class="min-w-full border-collapse text-left text-xs sm:text-sm">
+        <thead class="bg-[#17253D] text-[#EAF1F8]">
+          <tr>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">排位</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">服务商</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">方案名称</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">周期</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">标价</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">流量配额</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">重置机制</th>
+            <th class="border-b border-[#253756] px-4 py-3 font-semibold whitespace-nowrap">备注说明</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#253756]">
+          {allPlans.map((p) => {
+            const scored = brandMap.get(p.brand_id);
+            return (
+              <tr class="js-plan-row hover:bg-[#17253D]/55" data-period={p.period}>
+                <td class="px-4 py-3 font-mono font-bold text-[#4FD1DF] whitespace-nowrap">
+                  #{scored?.effectiveRank ?? '-'}
+                </td>
+                <td class="px-4 py-3 font-bold text-[#EAF1F8] whitespace-nowrap">
+                  {scored ? (
+                    <a href={`/reviews/${scored.provider.slug}/`} class="hover:text-[#4FD1DF]">
+                      {scored.provider.name}
+                    </a>
+                  ) : (
+                    p.brand_id
+                  )}
+                </td>
+                <td class="px-4 py-3 text-[#B3C4DB] whitespace-nowrap">{p.name}</td>
+                <td class="px-4 py-3 text-[#C4B5FD] whitespace-nowrap">{formatPeriodLabel(p.period)}</td>
+                <td class="px-4 py-3 font-mono font-bold text-[#4FD1DF] tabular-nums whitespace-nowrap">{formatPriceCny(p.price)}</td>
+                <td class="px-4 py-3 font-mono text-[#EAF1F8] tabular-nums whitespace-nowrap">{p.data_gb} GB</td>
+                <td class="px-4 py-3 text-[#B3C4DB] whitespace-nowrap">{formatResetLabel(p.data_period)}</td>
+                <td class="px-4 py-3 text-[#7E93B0]">{p.note || '标准公开档位'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <EditorialDisclaimer compact />
+
+  <script is:inline>
+    (() => {
+      const btns = Array.from(document.querySelectorAll('.js-plan-btn'));
+      const rows = Array.from(document.querySelectorAll('.js-plan-row'));
+      for (const btn of btns) {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-plan-filter') || 'all';
+          for (const b of btns) {
+            const on = b === btn;
+            b.className = on
+              ? 'js-plan-btn cursor-pointer rounded-full bg-[#2CB8C8] px-3.5 py-1.5 font-bold text-[#062129] whitespace-nowrap'
+              : 'js-plan-btn cursor-pointer rounded-full border border-[#253756] bg-[#17253D] px-3.5 py-1.5 font-semibold text-[#B3C4DB] whitespace-nowrap';
+          }
+          for (const row of rows) {
+            const ok = mode === 'all' || row.getAttribute('data-period') === mode;
+            row.classList.toggle('hidden', !ok);
+          }
+        });
+      }
+    })();
+  </script>
+</MidnightAtlasShell>

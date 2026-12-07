@@ -1,0 +1,42 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { getAtlasSummary } from '../../lib/ranking-engine.ts';
+
+const summary = getAtlasSummary();
+const title = `关于本站与评测定位 — ${siteConfig.site_name}`;
+const description = `了解 ${siteConfig.site_name} 的建站初衷、中立评测口径、数据校对准则与 2027 年全站收录范围说明。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/about/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于本站' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 sm:p-7 space-y-4">
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      关于 {siteConfig.site_name}：聚焦 2027 透明选型与科普教程
+    </h1>
+    <p class="text-sm leading-relaxed text-[#B3C4DB]">
+      {siteConfig.site_name}致力于用清晰直观的结构化图鉴方式，帮助普通互联网用户、跨境研究者与软件开发团队甄别稳定、高效且资费透明的跨境网络服务。目前全站共整理收录 {summary.totalBrands} 家在售服务商、{summary.totalPlans} 档公开套餐方案，并配有 24 篇无商业广告软植的纯干货选型指南、客户端操作图鉴与排障手册。
+    </p>
+    <div class="grid gap-4 pt-2 sm:grid-cols-3 text-xs text-[#B3C4DB]">
+      <div class="rounded-xl border border-[#253756] bg-[#09111E]/75 p-4 space-y-1.5">
+        <div class="font-bold text-[#4FD1DF]">单一真实数据源</div>
+        <p>所有价格中位数、单 GB 折算与梯队占比在静态编译期实时计算，杜绝手工拼写错漏。</p>
+      </div>
+      <div class="rounded-xl border border-[#253756] bg-[#09111E]/75 p-4 space-y-1.5">
+        <div class="font-bold text-[#C4B5FD]">原始直链无劫持</div>
+        <p>所有服务商访问入口保持原始直链与标准合作 rel 规范，绝不使用站内重定向跳转拦截。</p>
+      </div>
+      <div class="rounded-xl border border-[#253756] bg-[#09111E]/75 p-4 space-y-1.5">
+        <div class="font-bold text-[#FDE68A]">内容与转换分离</div>
+        <p>24 篇技术文章与排障教程正文彻底剥离品牌名称与促销价格，保证纯正客观科普阅读体验。</p>
+      </div>
+    </div>
+  </section>
+
+  <EditorialDisclaimer />
+</MidnightAtlasShell>

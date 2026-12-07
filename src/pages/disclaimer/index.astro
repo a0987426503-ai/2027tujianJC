@@ -1,0 +1,30 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+
+const title = `中立声明与合作披露规范 — ${siteConfig.site_name}`;
+const description = `${siteConfig.site_name} 的服务定位界限、中立排序原则、官方合作标识披露及短周期先验线使用提示。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/disclaimer/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '免责声明' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 sm:p-7 space-y-4">
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      服务定位界限、中立原则与免责声明
+    </h1>
+    <div class="space-y-3 text-sm leading-relaxed text-[#B3C4DB]">
+      <p>{siteConfig.disclosure.footer_disclaimer}</p>
+      <p>{siteConfig.disclosure.neutrality_statement}</p>
+      <p>{siteConfig.disclosure.affiliate_disclosure}</p>
+      <p>{siteConfig.disclosure.methodology_note}</p>
+      <p>{siteConfig.disclosure.no_fabrication_policy}</p>
+    </div>
+  </section>
+
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

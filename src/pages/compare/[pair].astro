@@ -1,0 +1,114 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { siteConfig } from '../../lib/atlas-store.ts';
+import { formatPriceCny, formatUnitCost } from '../../lib/format-utils.ts';
+import { getComparePairs } from '../../lib/ranking-engine.ts';
+
+export function getStaticPaths() {
+  return getComparePairs().map((p) => ({
+    params: { pair: p.pairSlug },
+  }));
+}
+
+const { pair } = Astro.params;
+const found = getComparePairs().find((p) => p.pairSlug === pair);
+if (!found) {
+  throw new Error(`未找到对比组合: ${pair}`);
+}
+
+const { left, right } = found;
+const title = `${left.provider.name} vs ${right.provider.name} 对比（2027 机场推荐选哪家更稳）— ${siteConfig.site_name}`;
+const description = `${left.provider.name}（#${left.effectiveRank}）与 ${right.provider.name}（#${right.effectiveRank}）2027 机场推荐 1v1 对比：月付入门、单 GB 成本、IEPL 专线与协议兼容性解析。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath={`/compare/${found.pairSlug}/`}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '1v1 对比', href: '/compare/' },
+    { label: `${left.provider.name} vs ${right.provider.name}` },
+  ]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-2.5">
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      {left.provider.name} vs {right.provider.name}：2027 专线机场推荐横向对比
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      同屏逐项对比两者的月付入门门槛、单 GB 流量折算单价、专线传输底座与现代协议兼容表现。
+    </p>
+  </section>
+
+  <div class="atlas-table-scroll rounded-2xl border border-[#253756] bg-[#101B2E]">
+    <table class="min-w-full border-collapse text-left text-xs sm:text-sm">
+      <thead class="bg-[#17253D] text-[#EAF1F8]">
+        <tr>
+          <th class="border-b border-[#253756] px-4 py-3.5 font-semibold whitespace-nowrap">对比维度</th>
+          <th class="border-b border-[#253756] px-4 py-3.5 font-bold text-[#4FD1DF] whitespace-nowrap">
+            #{left.effectiveRank} {left.provider.name}
+          </th>
+          <th class="border-b border-[#253756] px-4 py-3.5 font-bold text-[#C4B5FD] whitespace-nowrap">
+            #{right.effectiveRank} {right.provider.name}
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#253756]">
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">四维量化总分</td>
+          <td class="px-4 py-3 font-mono font-bold text-[#EAF1F8]">{left.scoreTotal} 分</td>
+          <td class="px-4 py-3 font-mono font-bold text-[#EAF1F8]">{right.scoreTotal} 分</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">月付入门门槛</td>
+          <td class="px-4 py-3 font-mono text-[#EAF1F8]">{formatPriceCny(left.effectiveMonthlyPrice)}</td>
+          <td class="px-4 py-3 font-mono text-[#EAF1F8]">{formatPriceCny(right.effectiveMonthlyPrice)}</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">最低单 GB 成本</td>
+          <td class="px-4 py-3 font-mono text-[#4FD1DF]">{formatUnitCost(left.effectiveUnitCostPerGb)}</td>
+          <td class="px-4 py-3 font-mono text-[#C4B5FD]">{formatUnitCost(right.effectiveUnitCostPerGb)}</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">传输线路底座</td>
+          <td class="px-4 py-3 text-[#B3C4DB]">{left.lineLabel}</td>
+          <td class="px-4 py-3 text-[#B3C4DB]">{right.lineLabel}</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">协议兼容性</td>
+          <td class="px-4 py-3 font-mono text-[#EAF1F8]">{left.provider.protocols.join(' / ')}</td>
+          <td class="px-4 py-3 font-mono text-[#EAF1F8]">{right.provider.protocols.join(' / ')}</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">上线运营年份</td>
+          <td class="px-4 py-3 font-mono text-[#EAF1F8]">{left.provider.launched_year} 年</td>
+          <td class="px-4 py-3 font-mono text-[#EAF1F8]">{right.provider.launched_year} 年</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">套餐周期概要</td>
+          <td class="px-4 py-3 text-[#B3C4DB]">{left.provider.plans_summary}</td>
+          <td class="px-4 py-3 text-[#B3C4DB]">{right.provider.plans_summary}</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-[#7E93B0] whitespace-nowrap">直达官网与评测</td>
+          <td class="px-4 py-3">
+            <div class="flex flex-wrap gap-2">
+              <AffiliateLink href={left.provider.affiliate_url} label="直达官网" promoCode={left.provider.promo_code} size="sm" variant="cyan" />
+              <a href={`/reviews/${left.provider.slug}/`} class="rounded-full border border-[#344D75] bg-[#17253D] px-3 py-1.5 text-xs text-[#EAF1F8] whitespace-nowrap">实测详情</a>
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <div class="flex flex-wrap gap-2">
+              <AffiliateLink href={right.provider.affiliate_url} label="直达官网" promoCode={right.provider.promo_code} size="sm" variant="violet" />
+              <a href={`/reviews/${right.provider.slug}/`} class="rounded-full border border-[#344D75] bg-[#17253D] px-3 py-1.5 text-xs text-[#EAF1F8] whitespace-nowrap">实测详情</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

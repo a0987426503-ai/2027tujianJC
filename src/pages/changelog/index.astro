@@ -1,0 +1,48 @@
+---
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { allTwentyFourArticles, siteConfig } from '../../lib/atlas-store.ts';
+import { getAtlasSummary } from '../../lib/ranking-engine.ts';
+
+const summary = getAtlasSummary();
+const title = `2027 数据校对与版本更新日志 — ${siteConfig.site_name}`;
+const description = `查阅 ${siteConfig.site_name} 最新 2027-01-01 数据校准记录、新上线方案纳入说明及全站客户端与排障手册维护日记。`;
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={description}
+  canonicalPath="/changelog/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '更新日志' }]}
+>
+  <section class="rounded-2xl border border-[#253756] bg-[#101B2E] p-6 space-y-3">
+    <h1 class="text-2xl font-extrabold text-[#EAF1F8] sm:text-3xl">
+      2027 数据修订与内容更新日志
+    </h1>
+    <p class="text-sm text-[#B3C4DB]">
+      记录全站基准年份迁移、服务商定价校对以及知识教程文档库的维护进度。
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <article class="rounded-2xl border border-[#2CB8C8]/40 bg-[#101B2E] p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="rounded-full bg-[#2CB8C8] px-3 py-0.5 font-mono text-xs font-extrabold text-[#062129] whitespace-nowrap">
+          {siteConfig.data_updated_at}
+        </span>
+        <span class="font-mono text-xs text-[#4FD1DF]">2027 图鉴版全面上线</span>
+      </div>
+      <h2 class="text-lg font-bold text-[#EAF1F8]">
+        完成 2027 全周期资费校核与 {allTwentyFourArticles.length} 篇纯干货图鉴构建
+      </h2>
+      <ul class="space-y-2 text-xs leading-relaxed text-[#B3C4DB] sm:text-sm">
+        <li>• 核对并收录 {summary.totalBrands} 家服务商共 {summary.totalPlans} 档月付、年付及不限时流量包最新定价与优惠码。</li>
+        <li>• 重新校准六维机场排行榜算法与三梯队稳健分布墙，确保环球梯及前八强定位清晰准确。</li>
+        <li>• 全新撰写并扩充 {allTwentyFourArticles.length} 篇纯技术指南、客户端适配教程与故障排查手册，单篇均超过 1700 纯汉字。</li>
+        <li>• 生成唯一扁平 `/sitemap.xml` 与标准 RSS 源 `/feed.xml`，全面适配主域名索引规范。</li>
+      </ul>
+    </article>
+  </section>
+
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>

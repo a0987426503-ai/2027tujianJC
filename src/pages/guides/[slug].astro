@@ -1,0 +1,50 @@
+---
+import ConversionBox from '../../components/ConversionBox.astro';
+import EditorialDisclaimer from '../../components/EditorialDisclaimer.astro';
+import SpecimenReader from '../../components/SpecimenReader.astro';
+import MidnightAtlasShell from '../../layouts/MidnightAtlasShell.astro';
+import { combinedGuides, findGuideBySlug, siteConfig } from '../../lib/atlas-store.ts';
+import { championProvider } from '../../lib/ranking-engine.ts';
+import { buildRootUrl } from '../../lib/xml-builders.ts';
+
+export function getStaticPaths() {
+  return combinedGuides.map((entry) => ({
+    params: { slug: entry.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const found = findGuideBySlug(slug ?? '');
+if (!found) {
+  throw new Error(`未找到指南文章: ${slug}`);
+}
+
+const { doc } = found;
+const title = `${doc.title} — ${siteConfig.site_name}`;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: doc.title,
+  description: doc.summary,
+  datePublished: doc.updated_at,
+  dateModified: doc.updated_at,
+  mainEntityOfPage: buildRootUrl(`/guides/${found.slug}/`),
+};
+---
+
+<MidnightAtlasShell
+  title={title}
+  description={doc.summary}
+  canonicalPath={`/guides/${found.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '干货百科', href: '/guides/' },
+    { label: doc.title.split('：')[0] },
+  ]}
+  schemas={[articleSchema]}
+>
+  <SpecimenReader badge={doc.category} doc={doc} />
+  <ConversionBox item={championProvider} />
+  <EditorialDisclaimer compact />
+</MidnightAtlasShell>
